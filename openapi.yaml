@@ -43,8 +43,10 @@ paths:
             type: string
           required: false
           description: >-
-            The date to get the moon position data for (MM-dd-yyyy). Years 1700
-            to 2300 are supported
+            The date to get the moon position data for (MM-DD-YYYY or
+            YYYY-MM-DD). An ISO date-time such as 2026-06-21T21:00:00 is also
+            accepted and supplies the time; with Z or an offset it is read as
+            that exact instant. Years 1700 to 2300 are supported
           example: 01-16-2026
         - name: time
           in: query
@@ -52,8 +54,9 @@ paths:
             type: string
           required: false
           description: >-
-            The time of day for the calculation (HH:mm format, 24-hour).
-            Defaults to 00:00 if not provided
+            The time of day for the calculation (HH:mm, 24-hour; HH:mm:ss and
+            12-hour times such as 9:00 PM are also accepted, seconds are
+            ignored). Defaults to 00:00 if not provided
           example: '14:30'
         - name: timezone
           in: query
