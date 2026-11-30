@@ -51,8 +51,8 @@ final _formatPatterns = {
 /// Parameters:
 /// * [lat] (required) - The latitude of the location [min: -90, max: 90]
 /// * [lon] (required) - The longitude of the location [min: -180, max: 180]
-/// * [date] - The date to get the moon position data for (MM-dd-yyyy). Years 1700 to 2300 are supported [format: date]
-/// * [time] - The time of day for the calculation (HH:mm format, 24-hour). Defaults to 00:00 if not provided [format: time]
+/// * [date] - The date to get the moon position data for (MM-DD-YYYY or YYYY-MM-DD). An ISO date-time such as 2026-06-21T21:00:00 is also accepted and supplies the time; with Z or an offset it is read as that exact instant. Years 1700 to 2300 are supported [format: datetime]
+/// * [time] - The time of day for the calculation (HH:mm, 24-hour; HH:mm:ss and 12-hour times such as 9:00 PM are also accepted, seconds are ignored). Defaults to 00:00 if not provided [format: time]
 /// * [timezone] - IANA timezone name the date and time are given in. Defaults to the timezone of the supplied coordinates [format: timezone]
 class MoonpositionClient {
   final String apiKey;
@@ -63,7 +63,7 @@ class MoonpositionClient {
   static final Map<String, ValidationRule> _validationRules = <String, ValidationRule>{
     'lat': ValidationRule(type: 'number', required: true, min: -90, max: 90),
     'lon': ValidationRule(type: 'number', required: true, min: -180, max: 180),
-    'date': ValidationRule(type: 'string', required: false, format: 'date'),
+    'date': ValidationRule(type: 'string', required: false, format: 'datetime'),
     'time': ValidationRule(type: 'string', required: false, format: 'time'),
     'timezone': ValidationRule(type: 'string', required: false, format: 'timezone'),
   };
