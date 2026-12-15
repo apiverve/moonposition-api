@@ -58,12 +58,16 @@ class PremiumInfo {
 class MoonpositionData {
   String? date;
   String? time;
+  String? timezone;
+  String? timestampUTC;
   MoonpositionDataCoordinates? coordinates;
   MoonpositionDataMoon? moon;
 
   MoonpositionData({
     this.date,
     this.time,
+    this.timezone,
+    this.timestampUTC,
     this.coordinates,
     this.moon,
   });
@@ -71,6 +75,8 @@ class MoonpositionData {
   factory MoonpositionData.fromJson(Map<String, dynamic> json) => MoonpositionData(
       date: json['date'],
       time: json['time'],
+      timezone: json['timezone'],
+      timestampUTC: json['timestampUTC'],
       coordinates: json['coordinates'] != null ? MoonpositionDataCoordinates.fromJson(json['coordinates']) : null,
       moon: json['moon'] != null ? MoonpositionDataMoon.fromJson(json['moon']) : null,
     );
@@ -95,17 +101,32 @@ class MoonpositionDataMoon {
   num? altitude;
   num? azimuth;
   num? distance;
+  num? altitudeDegrees;
+  num? azimuthDegrees;
+  num? compassBearing;
+  bool? isAboveHorizon;
+  num? parallacticAngle;
 
   MoonpositionDataMoon({
     this.altitude,
     this.azimuth,
     this.distance,
+    this.altitudeDegrees,
+    this.azimuthDegrees,
+    this.compassBearing,
+    this.isAboveHorizon,
+    this.parallacticAngle,
   });
 
   factory MoonpositionDataMoon.fromJson(Map<String, dynamic> json) => MoonpositionDataMoon(
       altitude: json['altitude'],
       azimuth: json['azimuth'],
       distance: json['distance'],
+      altitudeDegrees: json['altitudeDegrees'],
+      azimuthDegrees: json['azimuthDegrees'],
+      compassBearing: json['compassBearing'],
+      isAboveHorizon: json['isAboveHorizon'],
+      parallacticAngle: json['parallacticAngle'],
     );
 }
 

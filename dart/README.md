@@ -13,7 +13,7 @@ Add this to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  apiverve_moonposition: ^1.2.7
+  apiverve_moonposition: ^1.2.8
 ```
 
 Then run:
@@ -56,16 +56,23 @@ void main() async {
   "status": "ok",
   "error": null,
   "data": {
-    "date": "01-22-2026",
+    "date": "01-16-2026",
     "time": "14:30",
+    "timezone": "America/Los_Angeles",
+    "timestampUTC": "2026-01-16T22:30:00.000Z",
     "coordinates": {
       "latitude": 37.7749,
       "longitude": -122.4194
     },
     "moon": {
-      "altitude": -0.407908976399288,
-      "azimuth": 1.4720499058762104,
-      "distance": 404332.6834067969
+      "altitude": 0.09709823775282624,
+      "azimuth": 0.8197929377330453,
+      "distance": 400991.24361606746,
+      "altitudeDegrees": 5.563,
+      "azimuthDegrees": 46.971,
+      "compassBearing": 226.971,
+      "isAboveHorizon": true,
+      "parallacticAngle": 41.171
     }
   }
 }
