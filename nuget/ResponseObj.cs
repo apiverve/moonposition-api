@@ -38,6 +38,12 @@ namespace APIVerve.API.MoonPosition
         [JsonProperty("time")]
         public string Time { get; set; }
 
+        [JsonProperty("timezone")]
+        public string Timezone { get; set; }
+
+        [JsonProperty("timestampUTC")]
+        public DateTimeOffset? TimestampUtc { get; set; }
+
         [JsonProperty("coordinates")]
         public Coordinates Coordinates { get; set; }
 
@@ -64,6 +70,21 @@ namespace APIVerve.API.MoonPosition
 
         [JsonProperty("distance")]
         public double? Distance { get; set; }
+
+        [JsonProperty("altitudeDegrees")]
+        public double? AltitudeDegrees { get; set; }
+
+        [JsonProperty("azimuthDegrees")]
+        public double? AzimuthDegrees { get; set; }
+
+        [JsonProperty("compassBearing")]
+        public double? CompassBearing { get; set; }
+
+        [JsonProperty("isAboveHorizon")]
+        public bool? IsAboveHorizon { get; set; }
+
+        [JsonProperty("parallacticAngle")]
+        public double? ParallacticAngle { get; set; }
     }
 
     public partial class Premium
