@@ -25,10 +25,12 @@ declare module '@apiverve/moonposition' {
 
 
   interface MoonPositionData {
-      date:        null | string;
-      time:        null | string;
-      coordinates: Coordinates;
-      moon:        Moon;
+      date:         null | string;
+      time:         null | string;
+      timezone:     null | string;
+      timestampUTC: Date | null;
+      coordinates:  Coordinates;
+      moon:         Moon;
   }
   
   interface Coordinates {
@@ -37,9 +39,14 @@ declare module '@apiverve/moonposition' {
   }
   
   interface Moon {
-      altitude: number | null;
-      azimuth:  number | null;
-      distance: number | null;
+      altitude:         number | null;
+      azimuth:          number | null;
+      distance:         number | null;
+      altitudeDegrees:  number | null;
+      azimuthDegrees:   number | null;
+      compassBearing:   number | null;
+      isAboveHorizon:   boolean | null;
+      parallacticAngle: number | null;
   }
 
   export default class moonpositionWrapper {
